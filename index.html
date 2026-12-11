@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhargav Sai Gundapaneni</title>
-<meta name="description" content="Bhargav Sai Gundapaneni — MS Software Development, Boston University. Interested in robotics, computer vision and machine learning.">
+<meta name="description" content="Bhargav Sai Gundapaneni — robotics and AI engineer with a B.Tech in Mechanical Engineering and an M.S. in Software Development (Boston University). Human-robot interaction, robot perception, edge AI.">
 <style>
 :root{--bg:#fbfbf8;--fg:#1d2430;--mute:#5d6675;--line:#d9dde3;--accent:#1f5fa8;--chip:#e9eef5}
 @media (prefers-color-scheme:dark){:root{--bg:#14181f;--fg:#e6e9ee;--mute:#9aa4b2;--line:#2b3340;--accent:#7fb2ee;--chip:#222a36}}
@@ -13,12 +13,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Source Serif 4",serif}
 a{color:var(--accent);text-decoration:none}a:hover,a:focus-visible{text-decoration:underline}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-nav{max-width:860px;margin:auto;padding:.8rem 1.25rem;display:flex;gap:1.4rem;flex-wrap:wrap;font:600 .95rem system-ui,sans-serif}
+nav{max-width:900px;margin:auto;padding:.8rem 1.25rem;display:flex;gap:1.2rem;flex-wrap:wrap;font:600 .92rem system-ui,sans-serif}
 nav b{margin-right:auto;color:var(--fg)}
-main{max-width:860px;margin:auto;padding:0 1.25rem 4rem}
+main{max-width:900px;margin:auto;padding:0 1.25rem 4rem}
 section{padding-top:2.5rem}
-h1{font-size:2.3rem;line-height:1.15;margin:.2rem 0 .6rem}
+h1{font-size:2.3rem;line-height:1.15;margin:.2rem 0 .3rem}
 h2{font:700 1.45rem Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:.3rem;margin:0 0 1rem}
+.sub{color:var(--mute);font:1rem system-ui,sans-serif;margin:0 0 .8rem}
 .hero{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start;padding-top:2.5rem}
 .photo{width:200px;height:240px;border-radius:6px;background:var(--chip);display:grid;place-items:center;color:var(--mute);font:.85rem system-ui;text-align:center;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -29,9 +30,13 @@ h2{font:700 1.45rem Georgia,serif;border-bottom:1px solid var(--line);padding-bo
 .item .t{font-weight:700}
 .meta{color:var(--mute);font:.9rem system-ui,sans-serif}
 ul.plain{padding-left:1.1rem;margin:.3rem 0}
-.skills{display:grid;grid-template-columns:150px 1fr;gap:.35rem 1rem;font-size:.97rem}
+.skills{display:grid;grid-template-columns:160px 1fr;gap:.35rem 1rem;font-size:.97rem}
 .skills dt{font:600 .9rem system-ui,sans-serif;color:var(--mute)}.skills dd{margin:0}
-footer{max-width:860px;margin:auto;padding:1.5rem 1.25rem;border-top:1px solid var(--line);color:var(--mute);font:.85rem system-ui,sans-serif}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.repo{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:.95rem;line-height:1.5}
+.repo .n{font:700 .95rem system-ui,sans-serif;word-break:break-word}
+.repo .meta{display:block;margin-top:.3rem}
+footer{max-width:900px;margin:auto;padding:1.5rem 1.25rem;border-top:1px solid var(--line);color:var(--mute);font:.85rem system-ui,sans-serif}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.photo{width:160px;height:190px}h1{font-size:1.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .tw{overflow-x:auto}.cc{width:100%;border-collapse:collapse;font-size:.93rem;min-width:640px}.cc th,.cc td{border-top:1px solid var(--line);padding:.6rem .7rem;text-align:left;vertical-align:top}.cc th{font:600 .85rem system-ui,sans-serif;color:var(--mute)}.cc ul{margin:0;padding-left:1rem}.cc li{margin:0 0 .15rem}
@@ -40,91 +45,126 @@ footer{max-width:860px;margin:auto;padding:1.5rem 1.25rem;border-top:1px solid v
 <body>
 <header><nav aria-label="Sections">
 <b>Bhargav Sai Gundapaneni</b>
-<a href="#about">Home</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#coursework">Courses</a><a href="#cv">CV</a>
+<a href="#about">Home</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#coursework">Courses</a><a href="#skills">Skills</a><a href="#cv">CV</a>
 </nav></header>
 
 <main>
-<section id="about" class="hero" style="padding-top:2.5rem">
+<section id="about" class="hero">
 <div class="photo"><img src="photo.jpg" alt="Bhargav Sai Gundapaneni"></div>
 <div>
 <h1>Bhargav Sai Gundapaneni</h1>
-<p>I am a software and machine learning engineer with an M.S. in Software Development from Boston University and a B.Tech in Mechanical Engineering from Presidency University. I work on computer vision, machine learning and robotics systems, and I am applying to PhD programs for Fall 2027.</p>
-<p>My mix of mechanical engineering and software training lets me move between hardware constraints and learning-based methods. I have built banking-scale microservices at Tata Consultancy Services, worked at Tesla, and founded Critter Affinity.</p>
+<p class="sub">Robotics &amp; AI engineer · Human–robot interaction · Perception &amp; autonomy</p>
+<p>I build perception and autonomy systems that must work around people. My focus is human–robot interaction: how robots understand human intent, recognize people and gestures, learn from human input, and act safely and usefully alongside them. I hold a B.Tech in Mechanical Engineering (Presidency University) and an M.S. in Software Development (Boston University), and I am applying to PhD programs for Fall 2027.</p>
+<p>My first robot was a four-wheel hub-carrying vehicle I built from scratch as an intern at Hydax Hydraulics. Since then I have built banking-scale microservices at Tata Consultancy Services, shipped a real-time vision pipeline at Critter Affinity, and worked with ROS 2, Isaac ROS and on-device AI on Qualcomm hardware.</p>
 <div class="links">
 <a href="mailto:gundapanenibhargavsai@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/bhargavgundapaneni">LinkedIn</a>
 <a href="https://github.com/bhargavasai-creator">GitHub</a>
 <a href="#cv">CV</a>
 </div>
-<ul class="tags"><li>Robot learning</li><li>Computer vision</li><li>Machine learning</li><li>Cloud systems</li></ul>
+<ul class="tags"><li>Human-robot interaction</li><li>Robot learning</li><li>Computer vision</li><li>ROS 2</li><li>Edge AI</li><li>Mechatronics</li></ul>
 </div>
 </section>
 
 <section id="research">
 <h2>Research interests</h2>
-<p>I am interested in how robots perceive and act in the physical world. My focus areas are:</p>
+<p>I am interested in how robots learn from people and act safely and understandably around them:</p>
 <ul class="plain">
-<li><b>Visual perception for robotics:</b> detection and scene understanding from camera data (for example, my lane-marking detection work with OpenCV and Keras).</li>
-<li><b>Machine learning for control and decision-making:</b> learning-based methods for autonomous systems.</li>
-<li><b>Safe evaluation of robot policies:</b> simulation-based testing and what it can and cannot certify for real-world robots.</li>
-<li><b>Deployable ML systems:</b> turning models into reliable, scalable services.</li>
+<li><b>Human–robot interaction and robot learning:</b> learning from human demonstrations and feedback, and making robot behavior predictable to the people who use it.</li>
+<li><b>Intent and goal recognition, human–robot teaming:</b> recognizing people, gestures and goals so a robot can collaborate, including in social navigation settings.</li>
+<li><b>Visual perception for robotics:</b> detection and 6-DoF pose estimation from camera data (YOLOv8, FoundationPose, lane detection with OpenCV and Keras).</li>
+<li><b>Safe, explainable evaluation of robot policies:</b> simulation-based testing and what it can and cannot certify for real-world robots.</li>
+<li><b>Edge and on-device AI:</b> running perception and language models on embedded hardware, privately and offline.</li>
 </ul>
+<div class="item"><span class="t">Wind-powered water and electricity for drought regions</span> <span class="meta">Research paper, 2011</span><br>Wrote a research paper on using wind turbines to generate both drinking water and electric power in drought-affected areas.</div>
 <p class="meta">Prospective advisors: I am happy to be contacted about PhD openings. Please email me with a note on your lab's current projects.</p>
 </section>
 
 <section id="projects">
 <h2>Projects</h2>
-<div class="item"><span class="t">Vision Detection Pipeline</span><br>YOLOv8 detector at 94% mAP on 1M+ frames; TensorRT / CUDA optimization cut inference latency from 120 ms to 45 ms.</div>
-<div class="item"><span class="t">Critter Affinity Backend and Pet Health Tracking App</span> <span class="meta">2024 – present</span><br>Backend services and a health-tracking application for pet owners. <!-- TODO: add a GitHub link and one line on the stack --></div>
-<div class="item"><span class="t">Lane Markings Detection</span> <span class="meta">2021</span><br>Python tool using OpenCV and Keras to detect lane markings. Built after completing the <i>Autonomous Cars: Deep Learning &amp; Computer Vision</i> course.</div>
-<div class="item"><span class="t">Particle Visualization Tool</span> <span class="meta">2025</span><br>Parameterized Python generator (color, speed, count) that exported 1K+ frames as GIFs, with 30% faster rendering.</div>
-<div class="item"><span class="t">Long Audio Player</span> <span class="meta">2025</span><br>JavaScript/React player with a curved progress bar and playback-position memory, tested across mobile devices.</div>
-<div class="item"><span class="t">Quantum Finance Currency Converter</span> <span class="meta">2025</span><br>Flask application with a REST API and live exchange rates from ExchangeRate-API.</div>
-<div class="item"><span class="t">Automated Warehouse Data Structure</span> <span class="meta">2024</span><br>Java data structure for an automated warehouse that cut space use by 30% and halved retrieval time.</div>
-<div class="item"><span class="t">Distance Vector Routing, Currency Microservice, Trie Contacts</span> <span class="meta">2020–2022</span><br>Java projects covering networking (routing updates every 15 s), Spring Boot REST services, and Trie/HashMap data structures.</div>
+<div class="item"><span class="t">Four-Wheel Hub-Transport Robot</span> <span class="meta">Hydax Hydraulics, 2019</span><br>Designed and built from scratch a four-wheel robot that moves hubs from one station to another on the shop floor.</div>
+<div class="item"><span class="t">Autonomous Mobile Robot with Real-Time 6-DoF Perception</span> <span class="meta">ROS 2, Nav2, Isaac ROS, Gazebo · 2025 – present</span><br>Full ROS 2 stack for a differential-drive robot: URDF model, Gazebo simulation, RViz2, custom teleoperation node and Nav2 navigation, with Isaac ROS perception (YOLOv8 and FoundationPose) for 6-DoF object pose estimation.</div>
+<div class="item"><span class="t">Real-Time Vision Detection Pipeline</span> <span class="meta">YOLOv8, TensorRT, CUDA</span><br>94% mAP on 1M+ frames; TensorRT/CUDA optimization cut inference latency 62% (120 ms to 45 ms).</div>
+<div class="item"><span class="t">Edge-AI Human-Interaction Prototypes</span> <span class="meta">Edge Impulse, Qualcomm Academy · 2026</span><br>Gesture recognition from motion data (FFT/spectral features), person recognition (MobileNetV2 transfer learning) and wake-word detection (MFCC features), each built end to end with on-device inference.</div>
+<div class="item"><span class="t">On-Device LLMs and Local Agents</span> <span class="meta">ONNX Runtime, Hexagon NPU, LM Studio · 2026</span><br>Ran DeepSeek R1 (7B) on a Hexagon NPU, built a local tool-calling agent (Python, LM Studio, Llama 3) and an AnythingLLM chatbot, and worked with the Neural Processing SDK, quantization and ROS on the Qualcomm RB5 robotics platform.</div>
+<div class="item"><span class="t">BarksBuds: Voice/Text AI Assistant</span> <span class="meta">Plasmo/React, Next.js, Vercel AI SDK, Supabase · 2026 – present</span><br>A floating-character assistant that completes web tasks by voice or text through agent tool calls, with human-in-the-loop confirmation before any order, a write guard against duplicates, and row-level-security storage for preferences and action logs.</div>
+<div class="item"><span class="t">Octor: Privacy-First, Offline AI Diagnostics</span> <span class="meta">Java, Spring Boot, TFLite, YOLOv8 · 2023 – present</span><br>Self-hosted medical assistant for veterinary and human medicine with local YOLOv8 imaging; runs fully offline on a Raspberry Pi.</div>
+<div class="item"><span class="t">Critter Affinity Backend and Pet Health Tracking App</span> <span class="meta">2024 – present</span><br>Backend services, APIs, a payment cloud backend and a health-tracking application for pet owners, with LLM-generated summaries of detected animal behavior.</div>
+<div class="item"><span class="t">Earlier work</span> <span class="meta">2021 – 2025</span><br>Lane-marking detection (OpenCV, Keras); ElectroTrack inventory system (Spring Boot, MySQL, 35% faster retrieval); Java automated-warehouse data structure (30% less space, half the retrieval time); a Java physics engine with spatial-hash collisions at 60 FPS with 500+ objects.</div>
+</section>
+
+<section id="code">
+<h2>Code on GitHub</h2>
+<p class="sub">Selected repositories at <a href="https://github.com/bhargavasai-creator">github.com/bhargavasai-creator</a>.</p>
+<div class="repos">
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/barksbuds">barksbuds</a><span class="meta">Voice and text AI assistant (browser extension plus web app) that completes web tasks through agent tool calls with human confirmation.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/BarksBuds-AI">BarksBuds-AI</a><span class="meta">AI and agent backend for the BarksBuds assistant: language-model tool calling and task logic.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/NPU_Chat_bot_">NPU_Chat_bot_</a><span class="meta">Local chatbot running language models on a Qualcomm Hexagon NPU, from the Qualcomm Academy on-device AI work.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/animalbreed">animalbreed</a><span class="meta">Animal breed image classification with deep learning.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/Concurrency">Concurrency</a><span class="meta">Multithreading and concurrency exercises in Java.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/CoffeeVendingMachine">CoffeeVendingMachine</a><span class="meta">Object-oriented design of a coffee vending machine.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/ClassList">ClassList</a><span class="meta">Class roster management program built for a Boston University programming course.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/CS526_ExtraCredit">CS526_ExtraCredit</a><span class="meta">Data structures and algorithms extra-credit work (Boston University CS 526).</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/Assignment_4_CS622">Assignment_4_CS622</a><span class="meta">Advanced Programming Techniques coursework (Boston University CS 622), assignment 4.</span></div>
+<div class="repo"><a class="n" href="https://github.com/bhargavasai-creator/BhargavSaiGundapaneni.github.io-">BhargavSaiGundapaneni.github.io-</a><span class="meta">Source of this portfolio website.</span></div>
+</div>
 </section>
 
 <section id="experience">
 <h2>Experience</h2>
-<div class="item"><span class="t">Founder and Software Engineer (SDE II)</span><br><span class="meta">Critter Affinity · Jul 2024 – present</span>
-<ul class="plain"><li>Lead a four-person team building a pet-focused product; backend services, APIs and data pipelines.</li><li>Automated test coverage above 89%.</li></ul></div>
-<div class="item"><span class="t">Research Assistant</span><br><span class="meta">Boston University · Jul 2024 – Jan 2025</span>
-<ul class="plain"><li>Data cleaning, analysis and visualization with Python, Power BI and Google Colab.</li></ul></div>
-<div class="item"><span class="t">Technical Product Manager Intern, New Product Introduction</span><br><span class="meta">Tesla · Jan 2024 – Jul 2024</span>
-<ul class="plain"><li>Python automation and real-time monitoring tools across engineering and operations teams.</li></ul></div>
-<div class="item"><span class="t">Software Development Engineer</span><br><span class="meta">Tata Consultancy Services · Jun 2021 – Jan 2023</span>
-<ul class="plain"><li>Java / Spring Boot microservices for BNP Paribas and ABN AMRO projects: 500K+ daily transactions at sub-100 ms p99 latency.</li><li>Google Cloud migration that cut infrastructure cost by 15%.</li></ul></div>
+<div class="item"><span class="t">Research Scientist (founding engineering team)</span><br><span class="meta">Critter Affinity LLC, Boston, MA (remote) · Jan 2026 – present</span>
+<ul class="plain"><li>Shipped a YOLOv8 animal-detection pipeline (94% mAP, 1M+ frames), optimized with TensorRT/CUDA from 120 ms to 45 ms per frame.</li><li>Designed backend services, APIs and data pipelines with a four-person team; built the payment cloud backend for the Health Tracking App.</li><li>Integrated LLM APIs for behavior summaries; 89%+ test coverage with pytest and Playwright.</li></ul></div>
+<div class="item"><span class="t">Teaching Assistant, Software Quality, Testing &amp; Security Management (MET CS 633)</span><br><span class="meta">Boston University · Jan 2025 – Jan 2026</span>
+<ul class="plain"><li>Supported graduate students in software QA, testing, security management and agile/distributed practices; mentored term-project teams through peer-reviewed milestones; graded deliverables and gave feedback.</li></ul></div>
+<div class="item"><span class="t">Research Assistant (2024–25) and Graduate Research Assistant (2023–24)</span><br><span class="meta">Boston University · Aug 2023 – Jan 2025</span>
+<ul class="plain"><li>ETL pipelines and automated workflows in Python, Pandas and NumPy; regression, forecasting and hypothesis testing for institutional planning.</li><li>Power BI/Python dashboards and time-series models that raised stakeholder engagement 90%; Qualtrics, ADW and web-scraping integration cut reporting turnaround 25%.</li></ul></div>
+<div class="item"><span class="t">Student Assistant, Center for Career Development</span><br><span class="meta">Boston University · Summer 2023</span>
+<ul class="plain"><li>Outreach and a marketing campaign that expanded network reach 30%; scheduling analysis that optimized schedules by 20%.</li></ul></div>
+<div class="item"><span class="t">Software Development Engineer / System Engineer</span><br><span class="meta">Tata Consultancy Services (BNP Paribas, ABN AMRO) · Jun 2021 – Jan 2023</span>
+<ul class="plain"><li>Java / Spring Boot microservices and OAuth2 REST APIs: 500K+ daily transactions at sub-100 ms p99 latency; Kafka event streaming.</li><li>$3M cloud migration from on-prem to multi-cloud, cutting monthly infrastructure cost by 15%.</li><li>Test coverage 62% to 89%, uptime 99.5% to 99.9%, deployment velocity up 50%, runbooks for 25+ microservices.</li></ul></div>
+<div class="item"><span class="t">Robotics Intern</span><br><span class="meta">Hydax Hydraulics Pvt. Ltd., Bangalore · May – Aug 2019</span>
+<ul class="plain"><li>Built a four-wheel hub-transport robot from scratch.</li><li>Hub manufacturing (G/M-code), final testing of product kits and product-data entry.</li></ul></div>
 </section>
 
 <section id="education">
 <h2>Education</h2>
-<div class="item"><span class="t">M.S. in Software Development</span>, Boston University<br><span class="meta">Jan 2023 – Jan 2025 · GPA 3.46 / 4.00 · degree conferred Jan 17, 2025</span></div>
+<div class="item"><span class="t">M.S. in Software Development</span>, Boston University<br><span class="meta">Jan 2023 – Jan 2025 · GPA 3.46 / 4.00 · degree conferred Jan 17, 2025 · JVVD scholarship</span></div>
 <div class="item"><span class="t">B.Tech in Mechanical Engineering</span>, Presidency University, Bangalore<br><span class="meta">2017 – 2021 · CGPA 6.70 / 10 · First Class</span></div>
 <div class="item"><span class="t">Intermediate (Physics, Chemistry, Mathematics)</span>, Narayana Junior College, Anantapur<br><span class="meta">2015 – 2017 · 89.7%</span></div>
 <div class="item"><span class="t">SSC</span>, Ravindra Bharathi School, Anantapur<br><span class="meta">2014 – 2015 · GPA 9.2 / 10</span></div>
 </section>
 
 <section id="coursework">
-<h2>Coursework and related certifications</h2>
-<div class="tw"><table class="cc"><thead><tr><th>Area</th><th>Coursework (grade)</th><th>Related certifications</th></tr></thead><tbody>
-<tr><td><b>Robotics and autonomous systems</b></td><td><ul><li>Robotics: A <span class="meta">(PU)</span></li><li>Mechatronics: B+ <span class="meta">(PU)</span></li><li>Mechatronics Lab: A <span class="meta">(PU)</span></li><li>Dynamics of Machines: A <span class="meta">(PU)</span></li><li>Modeling, Simulation and Analysis Lab: A <span class="meta">(PU)</span></li></ul></td><td><ul><li>Autonomous Cars: Deep Learning &amp; Computer Vision (Nov 2021)</li><li>Qualcomm Academy AI Upskilling: Technical Foundations (Oct 2026)</li><li>Qualcomm Academy: Hands-On Development from Model to App (Sep 2026)</li></ul></td></tr>
-<tr><td><b>AI, algorithms and software</b></td><td><ul><li>Artificial Intelligence: A- <span class="meta">(BU)</span></li><li>Software Design &amp; Patterns: A <span class="meta">(BU)</span></li><li>Software Engineering: B+ <span class="meta">(BU)</span></li><li>Software Quality Management: A <span class="meta">(BU)</span></li><li>Data Structures &amp; Algorithms: B- <span class="meta">(BU)</span></li><li>Information Structures with Java: B+ <span class="meta">(BU)</span></li></ul></td><td><ul><li>Python by Google (Apr 2021)</li><li>Advance Java Programming (Aug 2021)</li><li>Java for Complete Beginners (Sep 2021)</li></ul></td></tr>
-<tr><td><b>Cloud and backend systems</b></td><td><ul><li>Database Design &amp; Implementation: A- <span class="meta">(BU)</span></li><li>Advanced Programming Techniques: B <span class="meta">(BU)</span></li></ul></td><td><ul><li>Google Cloud Engineer (Dec 2022)</li><li>AWS Essentials for Developers (Mar 2022)</li><li>Azure Essentials (Mar 2022)</li><li>Microservices with Spring Boot (Sep 2021)</li><li>API and Web Services (Mar 2022)</li></ul></td></tr>
-<tr><td><b>Manufacturing, design and simulation</b></td><td><ul><li>Finite Element Analysis: A <span class="meta">(PU)</span></li><li>Computer Integrated Manufacturing: A+ <span class="meta">(PU)</span></li><li>Flexible Manufacturing Systems: A <span class="meta">(PU)</span></li><li>Design of Machine Elements II: A <span class="meta">(PU)</span></li><li>Experimental Stress Analysis: B+ <span class="meta">(PU)</span></li></ul></td><td><ul><li>Digital Manufacturing &amp; Design Technology Specialization (Jul 2020)</li><li>Autodesk CAD/CAM for Manufacturing Specialization (Oct 2020)</li><li>CAD and Digital Manufacturing Specialization (Aug 2020)</li><li>Supply Chain Logistics (Jul 2020)</li></ul></td></tr>
+<h2>Coursework and certifications</h2>
+<div class="tw"><table class="cc"><thead><tr><th>Area</th><th>Coursework</th><th>Related certifications</th></tr></thead><tbody>
+<tr><td><b>Robotics and autonomous systems</b></td><td><ul><li>Robotics <span class="meta">(PU)</span></li><li>Mechatronics and Mechatronics Lab <span class="meta">(PU)</span></li><li>Dynamics of Machines <span class="meta">(PU)</span></li><li>Modeling, Simulation and Analysis Lab <span class="meta">(PU)</span></li></ul></td><td><ul><li>Autonomous Cars: Deep Learning &amp; Computer Vision (Nov 2021)</li><li>Qualcomm Academy: Hands-On Development from Model to App (Sep 2026)</li><li>Qualcomm Academy AI Upskilling: Technical Foundations (Oct 2026)</li></ul></td></tr>
+<tr><td><b>AI, algorithms and software</b></td><td><ul><li>Artificial Intelligence <span class="meta">(BU)</span></li><li>Software Design &amp; Patterns <span class="meta">(BU)</span></li><li>Software Engineering <span class="meta">(BU)</span></li><li>Software Quality Management <span class="meta">(BU)</span></li><li>Data Structures &amp; Algorithms <span class="meta">(BU)</span></li><li>Information Structures with Java <span class="meta">(BU)</span></li></ul></td><td><ul><li>Python by Google (Apr 2021)</li><li>Advance Java Programming (Aug 2021)</li></ul></td></tr>
+<tr><td><b>Cloud and backend systems</b></td><td><ul><li>Database Design &amp; Implementation <span class="meta">(BU)</span></li><li>Advanced Programming Techniques <span class="meta">(BU)</span></li></ul></td><td><ul><li>Google Cloud Engineer (Dec 2022)</li><li>AWS Essentials for Developers, Azure Essentials, API and Web Services (Mar 2022)</li><li>Microservices with Spring Boot (Sep 2021)</li></ul></td></tr>
+<tr><td><b>Manufacturing, design and simulation</b></td><td><ul><li>Finite Element Analysis <span class="meta">(PU)</span></li><li>Computer Integrated Manufacturing <span class="meta">(PU)</span></li><li>Flexible Manufacturing Systems <span class="meta">(PU)</span></li><li>Design of Machine Elements II <span class="meta">(PU)</span></li><li>Experimental Stress Analysis <span class="meta">(PU)</span></li></ul></td><td><ul><li>Digital Manufacturing &amp; Design Technology Specialization (Jul 2020)</li><li>Autodesk CAD/CAM for Manufacturing Specialization (Oct 2020)</li><li>CAD and Digital Manufacturing Specialization (Aug 2020)</li><li>Supply Chain Logistics (Jul 2020)</li></ul></td></tr>
 </tbody></table></div>
-<p class="meta">PU = Presidency University (10-point scale, letter grades shown). BU = Boston University (4.0 scale). Official transcripts are available on request.</p>
+<p class="meta">PU = Presidency University. BU = Boston University. Official transcripts are available on request.</p>
+</section>
+
+<section id="honors">
+<h2>Honors and activities</h2>
+<ul class="plain">
+<li>JVVD scholarship for M.S. studies, Boston University</li>
+<li>Top 3, TCS Best Employee Team (2022); participant, HackMIT</li>
+<li>Team captain, formula race-car design and build programme (2020); captain, Presidency University cricket team (2017 – 2021)</li>
+</ul>
 </section>
 
 <section id="skills">
 <h2>Skills</h2>
 <dl class="skills">
-<dt>Languages</dt><dd>Python, Java, C, JavaScript</dd>
-<dt>ML &amp; vision</dt><dd>OpenCV, Keras, machine learning, NLP</dd>
-<dt>Edge AI</dt><dd>Deploying models to embedded and edge devices (Qualcomm Academy, Arduino)</dd>
-<dt>Cloud &amp; DevOps</dt><dd>GCP, Azure, AWS, Docker, Kubernetes, Jenkins, Git</dd>
-<dt>Backend</dt><dd>Flask, Spring Boot, REST, MySQL, MongoDB</dd>
-<dt>Design</dt><dd>SolidWorks, Fusion 360, AutoCAD</dd>
-<dt>Languages</dt><dd>English (full professional), Telugu (native), Kannada and Hindi (conversational)</dd>
+<dt>Robotics</dt><dd>ROS 2, Nav2, MoveIt 2, NVIDIA Isaac ROS, Gazebo, RViz2, URDF, SLAM basics, Qualcomm RB5, Raspberry Pi, Arduino, mechatronics</dd>
+<dt>Perception &amp; ML</dt><dd>PyTorch, TensorFlow, Keras, OpenCV, YOLOv8, FoundationPose, EfficientNet, MobileNetV2, TFLite, ONNX, TensorRT, CUDA, NLP/LLMs, generative AI, reinforcement learning, federated learning, explainable AI</dd>
+<dt>Edge AI</dt><dd>Edge Impulse, Hexagon NPU, quantization, on-device LLM inference, Neural Processing SDK</dd>
+<dt>Programming</dt><dd>Python, Java (Spring Boot, DJL, JavaFX), C/C++, Rust, SQL, JavaScript, Bash, HTML/CSS</dd>
+<dt>Cloud &amp; systems</dt><dd>AWS, GCP, Azure, Docker, Kubernetes, Kafka, REST/OAuth2, GitHub Actions, Jenkins, Azure DevOps, Git, Linux</dd>
+<dt>Data &amp; analytics</dt><dd>Power BI, Excel, Qualtrics, NVivo, SQL Server, SQLite, MySQL, MongoDB, time-series analysis</dd>
+<dt>Design &amp; fabrication</dt><dd>SolidWorks, Fusion 360, AutoCAD; welding, milling, lathe; G/M-code</dd>
+<dt>Spoken languages</dt><dd>English (full professional), Telugu (native), Hindi, Kannada, Tamil, Spanish, Russian</dd>
 </dl>
 </section>
 
