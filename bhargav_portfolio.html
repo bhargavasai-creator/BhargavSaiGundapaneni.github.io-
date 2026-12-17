@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Bhargav Sai Gundapaneni | Robotics, AI & Human–Robot Interaction</title>
+<meta name="description" content="Portfolio of Bhargav Sai Gundapaneni — robotics and AI engineer working across human–robot interaction, perception, autonomy and edge AI.">
+<style>
+:root{
+ --bg:#0b1117;--panel:#111b25;--panel2:#152330;--ink:#eef4f8;--muted:#a4b3c1;
+ --line:rgba(210,228,241,.14);--accent:#8de0c0;--accent2:#82b8ff;--warm:#f4c58a;
+ --shadow:0 24px 70px rgba(0,0,0,.28);--radius:22px;--max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,rgba(49,105,130,.20),transparent 35%),var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(11,17,23,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:1.02rem;white-space:nowrap}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:.88rem}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:11px 17px;font-weight:700;font-size:.88rem;border:1px solid var(--line);transition:transform .2s,background .2s}
+.nav-cta{background:var(--accent);color:#082019;border-color:transparent}
+.nav-cta:hover,.btn.primary:hover{color:#082019;transform:translateY(-2px);background:#aaf0d5}
+.menu{display:none;background:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
+.hero{padding:92px 0 72px;display:grid;grid-template-columns:1.25fr .75fr;gap:54px;align-items:center;min-height:610px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(141,224,192,.12)}
+h1{font-size:clamp(3rem,6.2vw,5.7rem);line-height:.99;letter-spacing:-.075em;margin:22px 0}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.14rem;line-height:1.8;color:#c2cfda;max-width:710px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 26px}
+.btn.primary{background:var(--accent);color:#082019;border-color:transparent}
+.btn.secondary{background:rgba(255,255,255,.03)}
+.btn:hover{transform:translateY(-2px)}
+.quicklinks{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.quicklinks a{border-bottom:1px solid var(--line);padding-bottom:2px}
+.hero-visual{position:relative;min-height:430px;display:grid;place-items:center}
+.orbit{position:absolute;width:min(100%,410px);aspect-ratio:1;border:1px solid rgba(141,224,192,.23);border-radius:50%;animation:rotate 34s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(130,184,255,.2);border-radius:50%;inset:11%}
+.orbit:after{inset:23%;border-color:rgba(244,197,138,.2)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.profile-card{position:relative;width:min(82%,330px);aspect-ratio:4/5;border:1px solid rgba(141,224,192,.3);border-radius:28px;background:linear-gradient(145deg,#1c3440,#101a24 60%,#17252d);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.profile-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(141,224,192,.12);filter:blur(3px);top:12%;left:15%}
+.profile-monogram{position:relative;font-size:5.5rem;font-weight:900;letter-spacing:-.12em;color:rgba(238,244,248,.92);line-height:1}
+.profile-caption{position:relative}
+.profile-caption strong{display:block;font-size:1.08rem}
+.profile-caption span{color:var(--muted);font-size:.86rem}
+.profile-tag{position:relative;align-self:flex-start;border:1px solid rgba(141,224,192,.35);color:var(--accent);border-radius:999px;padding:6px 10px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.scroll-note{position:absolute;bottom:0;left:0;color:var(--muted);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 35px}
+.metric{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:18px;padding:20px}
+.metric b{display:block;font-size:1.75rem;letter-spacing:-.05em;color:var(--accent)}
+.metric span{font-size:.82rem;color:var(--muted)}
+section{padding:76px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.kicker{color:var(--accent);font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.06em;margin:8px 0 0}
+.section-intro{color:var(--muted);max-width:510px;margin:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);padding:27px}
+.card p{color:#bdc9d3;margin:0}
+.card p+p{margin-top:14px}
+.card h3{margin:0 0 12px;font-size:1.15rem;letter-spacing:-.03em}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:.77rem;color:#d8e5ed;background:rgba(130,184,255,.10);border:1px solid rgba(130,184,255,.16);padding:6px 10px;border-radius:99px}
+.interest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.interest{padding:23px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+.interest .num{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.12em}
+.interest h3{font-size:1.05rem;margin:12px 0 7px}
+.interest p{color:var(--muted);font-size:.91rem;margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.015));display:flex;flex-direction:column;min-height:230px;transition:transform .22s,border-color .22s}
+.project:hover{transform:translateY(-4px);border-color:rgba(141,224,192,.45)}
+.project-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.project-type{font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:800}
+.project-icon{width:38px;height:38px;border-radius:12px;background:rgba(141,224,192,.10);display:grid;place-items:center;color:var(--accent);font-weight:900}
+.project h3{font-size:1.2rem;letter-spacing:-.035em;margin:18px 0 8px}
+.project p{font-size:.91rem;color:var(--muted);margin:0 0 18px}
+.stack{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.stack span{font-size:.72rem;color:#c6d3dc;background:rgba(255,255,255,.055);padding:4px 8px;border-radius:6px}
+.timeline{position:relative;margin-left:8px}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:10px;width:1px;background:var(--line)}
+.role{position:relative;padding:0 0 30px 38px}
+.role:before{content:"";position:absolute;left:2px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(141,224,192,.10)}
+.role h3{margin:0;font-size:1.08rem}
+.role .where{color:var(--accent2);font-size:.88rem;font-weight:650}
+.role .date{color:var(--muted);font-size:.82rem;margin-left:8px}
+.role ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.91rem}
+.role li{margin:5px 0}
+.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.edu{padding:23px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.edu .degree{font-weight:800;font-size:1.04rem}
+.edu .school{color:var(--accent2);margin:5px 0}
+.edu .details{font-size:.85rem;color:var(--muted)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.skill{padding:18px 20px;border:1px solid var(--line);border-radius:15px}
+.skill b{display:block;color:var(--accent);font-size:.82rem;margin-bottom:5px}
+.skill span{color:#bdc9d3;font-size:.89rem}
+.repo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.repo{border:1px solid var(--line);border-radius:15px;padding:17px;transition:border-color .2s}
+.repo:hover{border-color:rgba(130,184,255,.5)}
+.repo a{font-weight:800;font-size:.9rem}
+.repo p{font-size:.81rem;color:var(--muted);margin:6px 0 0}
+.callout{border:1px solid rgba(141,224,192,.28);border-radius:24px;padding:34px;background:linear-gradient(115deg,rgba(141,224,192,.10),rgba(130,184,255,.06));display:flex;align-items:center;justify-content:space-between;gap:30px}
+.callout h2{font-size:2rem;margin:0 0 8px}
+.callout p{color:var(--muted);margin:0;max-width:650px}
+footer{padding:28px 0 42px;color:var(--muted);font-size:.83rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px;background:#101922;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr .7fr;gap:20px}.interest-grid{grid-template-columns:repeat(2,1fr)}.repo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.wrap{width:min(100% - 30px,var(--max))}.hero{padding:65px 0 45px;grid-template-columns:1fr;min-height:0}.hero-visual{min-height:330px;grid-row:1}.profile-card{width:220px}.orbit{width:300px}.scroll-note{display:none}.metrics{grid-template-columns:repeat(2,1fr)}section{padding:56px 0}.section-head{display:block}.section-intro{margin-top:12px}.about-grid,.project-grid,.education-grid,.skills-grid{grid-template-columns:1fr}.interest-grid{grid-template-columns:1fr}.repo-grid{grid-template-columns:1fr}.callout{display:block;padding:25px}.callout .btn{margin-top:20px}h1{font-size:3.25rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home">BHARGAV <span>G.</span></a>
+  <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+   <a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#code">GitHub</a>
+  </nav>
+  <a class="nav-cta" href="mailto:gundapanenibhargavsai@gmail.com">Let's connect ↗</a>
+  <button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero" id="home" style="border:0">
+  <div>
+   <div class="eyebrow"><span class="dot"></span> Robotics · AI · Human-centered systems</div>
+   <h1>Building robots<br>that work <em>with</em><br>people.</h1>
+   <p class="lead">I'm Bhargav Sai Gundapaneni. I build perception and autonomy systems for real-world environments, and I'm interested in how robots understand human intent, learn from people, and act safely alongside them.</p>
+   <div class="hero-actions">
+    <a class="btn primary" href="#projects">Explore my work <span>↘</span></a>
+    <a class="btn secondary" href="cv.pdf">View CV ↗</a>
+   </div>
+   <div class="quicklinks">
+    <a href="mailto:gundapanenibhargavsai@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/bhargavgundapaneni" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/bhargavasai-creator" target="_blank" rel="noopener">GitHub ↗</a>
+   </div>
+  </div>
+  <div class="hero-visual" aria-label="Decorative profile graphic">
+   <div class="orbit"></div>
+   <div class="profile-card">
+    <span class="profile-tag">Engineer · Researcher</span>
+    <div class="profile-monogram">BS<span style="color:var(--accent)">.</span></div>
+    <div class="profile-caption"><strong>Bhargav Sai Gundapaneni</strong><span>Mechanical systems × software × intelligence</span></div>
+   </div>
+   <div class="scroll-note">Scroll to explore ↓</div>
+  </div>
+ </section>
+
+ <div class="metrics" aria-label="Selected highlights">
+  <div class="metric"><b>94%</b><span>YOLOv8 mAP reported</span></div>
+  <div class="metric"><b>45 ms</b><span>Optimized inference latency</span></div>
+  <div class="metric"><b>500K+</b><span>Daily transactions supported</span></div>
+  <div class="metric"><b>ROS 2</b><span>Navigation & perception stack</span></div>
+ </div>
+
+ <section id="about">
+  <div class="section-head"><div><div class="kicker">01 / The person behind the systems</div><h2>Engineering across boundaries.</h2></div><p class="section-intro">A path from mechanical design to software systems and embodied AI—with a growing focus on human–robot interaction.</p></div>
+  <div class="about-grid">
+   <article class="card"><h3>What I work on</h3><p>I build perception and autonomy systems that have to work outside a demo: real-time computer vision, ROS 2 robotics, edge inference, and the software infrastructure that connects them. My training spans a B.Tech in Mechanical Engineering from Presidency University and an M.S. in Software Development from Boston University.</p><p>At Critter Affinity, I worked on a real-time YOLOv8 pipeline and optimized inference with TensorRT and CUDA. Earlier, at Tata Consultancy Services, I developed services for banking systems operating at scale. Each setting taught me a different part of reliability.</p><div class="pillrow"><span class="pill">Human–robot interaction</span><span class="pill">Robot perception</span><span class="pill">Edge AI</span><span class="pill">Mechatronics</span></div></article>
+   <article class="card"><h3>Why human–robot interaction</h3><p>My interest in assistive robotics is personal. When my father lost his leg, I saw how mobility affects ordinary choices and how much a device must adapt to the person using it. Earlier, when my mother was bitten by a snake on our farm, I saw how important it can be to recognize danger in time.</p><p>Those experiences motivate questions, not assumptions. I want to learn how to design with people, especially people with disabilities, and evaluate whether a robot actually supports their priorities, safety, and independence.</p><div class="pillrow"><span class="pill">Assistive robotics</span><span class="pill">User agency</span><span class="pill">Accessible technology</span></div></article>
+  </div>
+ </section>
+
+ <section id="research">
+  <div class="section-head"><div><div class="kicker">02 / Research direction</div><h2>Questions worth building for.</h2></div><p class="section-intro">My research interests center on robots that can interpret people, learn through interaction, and make their behavior understandable.</p></div>
+  <div class="interest-grid">
+   <article class="interest"><div class="num">01 — LEARN</div><h3>Human-in-the-loop robot learning</h3><p>Learning from demonstrations, corrections, and feedback that may be incomplete, delayed, or different across users.</p></article>
+   <article class="interest"><div class="num">02 — UNDERSTAND</div><h3>Intent and goal recognition</h3><p>Recognizing people, gestures, goals, and plans from partial observations to support collaboration and social navigation.</p></article>
+   <article class="interest"><div class="num">03 — PERCEIVE</div><h3>Visual perception for robotics</h3><p>Detection and 6-DoF pose estimation from camera data, including YOLOv8, FoundationPose, OpenCV, and Keras.</p></article>
+   <article class="interest"><div class="num">04 — ACT</div><h3>Safe and explainable behavior</h3><p>Testing robot policies in simulation and understanding what simulation can—and cannot—establish about real-world safety.</p></article>
+   <article class="interest"><div class="num">05 — DEPLOY</div><h3>Edge and on-device AI</h3><p>Running perception and language models locally, with attention to latency, privacy, resource limits, and offline operation.</p></article>
+   <article class="interest"><div class="num">06 — INCLUDE</div><h3>Accessible assistive systems</h3><p>Developing technology with users and disability communities, evaluating independence and usability alongside technical performance.</p></article>
+  </div>
+ </section>
+
+ <section id="projects">
+  <div class="section-head"><div><div class="kicker">03 / Selected work</div><h2>From algorithms to machines.</h2></div><p class="section-intro">A selection of projects across mobile robotics, edge intelligence, computer vision, and human-facing software.</p></div>
+  <div class="project-grid">
+   <article class="project"><div class="project-top"><span class="project-type">Robotics · 2025—Present</span><span class="project-icon">◎</span></div><h3>Autonomous Mobile Robot with 6-DoF Perception</h3><p>Built a ROS 2 stack for a differential-drive robot, integrating simulation, teleoperation, Nav2 navigation, and Isaac ROS perception for object pose estimation.</p><div class="stack"><span>ROS 2</span><span>Nav2</span><span>Gazebo</span><span>Isaac ROS</span><span>FoundationPose</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Computer vision · Edge AI</span><span class="project-icon">◉</span></div><h3>Real-Time Vision Detection Pipeline</h3><p>Developed a YOLOv8 detection pipeline reported at 94% mAP across 1M+ frames. TensorRT and CUDA optimization reduced latency from 120 ms to 45 ms.</p><div class="stack"><span>YOLOv8</span><span>TensorRT</span><span>CUDA</span><span>Python</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Embedded AI · 2026</span><span class="project-icon">⌁</span></div><h3>Edge-AI Human-Interaction Prototypes</h3><p>Built on-device gesture recognition from motion data, person recognition using MobileNetV2 transfer learning, and wake-word detection using MFCC features.</p><div class="stack"><span>Qualcomm</span><span>Edge Impulse</span><span>MobileNetV2</span><span>MFCC</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">On-device AI · 2026</span><span class="project-icon">⌘</span></div><h3>Local LLMs and Edge Agents</h3><p>Explored local model execution on a Hexagon NPU, built a Python tool-calling agent, and worked with quantization and the Qualcomm RB5 robotics platform.</p><div class="stack"><span>ONNX Runtime</span><span>Hexagon NPU</span><span>LM Studio</span><span>Python</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Human-facing AI · 2026—Present</span><span class="project-icon">✳</span></div><h3>BarksBuds — Voice and Text AI Assistant</h3><p>Built a floating-character assistant that completes web tasks through agent tool calls, with human confirmation before orders and safeguards against duplicate actions.</p><div class="stack"><span>React</span><span>Next.js</span><span>Vercel AI SDK</span><span>Supabase</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Privacy-first AI · 2023—Present</span><span class="project-icon">◇</span></div><h3>Octor — Offline AI Diagnostics</h3><p>Developed a self-hosted medical-assistance concept with local YOLOv8 imaging, designed to run offline on a Raspberry Pi.</p><div class="stack"><span>Java</span><span>Spring Boot</span><span>TensorFlow Lite</span><span>YOLOv8</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Mechatronics · 2019</span><span class="project-icon">↗</span></div><h3>Four-Wheel Hub-Transport Robot</h3><p>Designed and built a four-wheel robot from scratch during an internship at Hydax Hydraulics to move hubs between stations on a manufacturing floor.</p><div class="stack"><span>Mechanical design</span><span>Prototyping</span><span>Manufacturing</span></div></article>
+   <article class="project"><div class="project-top"><span class="project-type">Software systems · 2021—2025</span><span class="project-icon">⌘</span></div><h3>Backend and Data Platforms</h3><p>Built backend services, data pipelines, and a pet health-tracking application; earlier projects include an inventory system and Java data-structure implementations.</p><div class="stack"><span>Java</span><span>Spring Boot</span><span>Python</span><span>SQL</span><span>Cloud</span></div></article>
+  </div>
+ </section>
+
+ <section id="experience">
+  <div class="section-head"><div><div class="kicker">04 / Experience</div><h2>Where I learned to deliver.</h2></div><p class="section-intro">Industry, research, teaching, and hands-on engineering have each shaped how I approach complex systems.</p></div>
+  <div class="timeline">
+   <article class="role"><h3>Research Scientist · Founding Engineering Team</h3><span class="where">Critter Affinity LLC · Boston, MA (Remote)</span><span class="date">Jan 2026 — Present</span><ul><li>Developed a YOLOv8 animal-detection pipeline reported at 94% mAP across 1M+ frames, optimized from 120 ms to 45 ms per frame with TensorRT/CUDA.</li><li>Designed backend services, APIs, data pipelines, and payment-cloud functionality with a four-person team.</li><li>Integrated LLM APIs for behavior summaries; used pytest and Playwright for testing.</li></ul></article>
+   <article class="role"><h3>Teaching Assistant · Software Quality, Testing & Security Management</h3><span class="where">Boston University</span><span class="date">Jan 2025 — Jan 2026</span><ul><li>Mentored graduate project teams through milestones and working prototypes; supported software QA, testing, security management, and agile practices.</li></ul></article>
+   <article class="role"><h3>Research Assistant / Graduate Research Assistant</h3><span class="where">Boston University</span><span class="date">Aug 2023 — Jan 2025</span><ul><li>Built Python ETL workflows and performed regression, forecasting, and hypothesis testing for institutional planning.</li><li>Developed Power BI and Python dashboards; integrated Qualtrics, data warehouse, and web-scraped sources.</li></ul></article>
+   <article class="role"><h3>Student Assistant · Center for Career Development</h3><span class="where">Boston University</span><span class="date">Summer 2023</span><ul><li>Supported student outreach and professional-attire services; contributed to a campaign that expanded network reach by 30%.</li></ul></article>
+   <article class="role"><h3>Software Development Engineer / Systems Engineer</h3><span class="where">Tata Consultancy Services · BNP Paribas & ABN AMRO</span><span class="date">Jun 2021 — Jan 2023</span><ul><li>Developed Java/Spring Boot microservices and OAuth2 REST APIs supporting 500K+ daily transactions at sub-100 ms p99 latency.</li><li>Worked on cloud migration, Kafka event streaming, automated testing, monitoring, and service reliability.</li></ul></article>
+   <article class="role"><h3>Robotics Intern</h3><span class="where">Hydax Hydraulics Pvt. Ltd. · Bangalore</span><span class="date">May — Aug 2019</span><ul><li>Designed and built a four-wheel hub-transport robot; also supported hub manufacturing, product testing, and product-data entry.</li></ul></article>
+  </div>
+ </section>
+
+ <section id="education">
+  <div class="section-head"><div><div class="kicker">05 / Education</div><h2>Foundations that fit together.</h2></div><p class="section-intro">Mechanical engineering gave me the physical intuition; software development gave me the computational tools.</p></div>
+  <div class="education-grid">
+   <article class="edu"><div class="degree">M.S. in Software Development</div><div class="school">Boston University</div><div class="details">Jan 2023 — Jan 2025 · GPA 3.46 / 4.00<br>Degree conferred January 17, 2025 · JVVD scholarship</div></article>
+   <article class="edu"><div class="degree">B.Tech in Mechanical Engineering</div><div class="school">Presidency University, Bangalore</div><div class="details">2017 — 2021 · CGPA 6.70 / 10 · First Class</div></article>
+   <article class="edu"><div class="degree">Intermediate · Physics, Chemistry, Mathematics</div><div class="school">Narayana Junior College, Anantapur</div><div class="details">2015 — 2017 · 89.7%</div></article>
+   <article class="edu"><div class="degree">Secondary School Certificate</div><div class="school">Ravindra Bharathi School, Anantapur</div><div class="details">2014 — 2015 · GPA 9.2 / 10</div></article>
+  </div>
+ </section>
+
+ <section id="skills">
+  <div class="section-head"><div><div class="kicker">06 / Technical toolkit</div><h2>Tools I build with.</h2></div><p class="section-intro">A cross-disciplinary toolkit spanning robots, perception, embedded deployment, and production software.</p></div>
+  <div class="skills-grid">
+   <div class="skill"><b>ROBOTICS & AUTONOMY</b><span>ROS 2, Nav2, MoveIt 2, NVIDIA Isaac ROS, Gazebo, RViz2, URDF, SLAM basics, Qualcomm RB5, Raspberry Pi, Arduino</span></div>
+   <div class="skill"><b>PERCEPTION & MACHINE LEARNING</b><span>PyTorch, TensorFlow, Keras, OpenCV, YOLOv8, FoundationPose, EfficientNet, MobileNetV2, TFLite, ONNX</span></div>
+   <div class="skill"><b>EDGE AI</b><span>TensorRT, CUDA, Edge Impulse, Hexagon NPU, quantization, on-device LLM inference, Neural Processing SDK</span></div>
+   <div class="skill"><b>PROGRAMMING</b><span>Python, Java, C/C++, Rust, SQL, JavaScript, Bash, HTML/CSS</span></div>
+   <div class="skill"><b>CLOUD & SYSTEMS</b><span>AWS, GCP, Azure, Docker, Kubernetes, Kafka, REST/OAuth2, GitHub Actions, Jenkins, Linux</span></div>
+   <div class="skill"><b>DATA & ANALYTICS</b><span>Power BI, Excel, Qualtrics, NVivo, SQL Server, SQLite, MySQL, MongoDB, time-series analysis</span></div>
+   <div class="skill"><b>DESIGN & FABRICATION</b><span>SolidWorks, Fusion 360, AutoCAD, welding, milling, lathe, G/M-code</span></div>
+   <div class="skill"><b>LANGUAGES</b><span>English, Telugu, Hindi, Kannada, Tamil, Spanish, Russian</span></div>
+  </div>
+ </section>
+
+ <section id="code">
+  <div class="section-head"><div><div class="kicker">07 / Open source & code</div><h2>Explore the repositories.</h2></div><p class="section-intro">Selected code and experiments from my GitHub profile.</p></div>
+  <div class="repo-grid">
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/local-agent" target="_blank" rel="noopener">local-agent ↗</a><p>Python edge-agent framework with custom tools and local LLM server integrations.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/NPU_Chat_bot_" target="_blank" rel="noopener">NPU_Chat_bot_ ↗</a><p>Local chat application using a Snapdragon NPU and AnythingLLM model server.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/BarksBuds-AI" target="_blank" rel="noopener">BarksBuds-AI ↗</a><p>React front end for a pet social-network and health-tracking platform.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/animalbreed" target="_blank" rel="noopener">animalbreed ↗</a><p>Java backend for animal breed and species management.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/Concurrency" target="_blank" rel="noopener">Concurrency ↗</a><p>Java Executor framework examples, Runnable, Callable, and ExecutorService.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/CoffeeVendingMachine" target="_blank" rel="noopener">CoffeeVendingMachine ↗</a><p>Java beverage-vending-machine model with JUnit 5 tests.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/ClassList" target="_blank" rel="noopener">ClassList ↗</a><p>Java ArrayList operations, iteration, search, membership, and removal.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/CS526_ExtraCredit" target="_blank" rel="noopener">CS526_ExtraCredit ↗</a><p>Running median implementation using max-heap and min-heap.</p></article>
+   <article class="repo"><a href="https://github.com/bhargavasai-creator/Assignment_4_CS622" target="_blank" rel="noopener">Assignment_4_CS622 ↗</a><p>Java ProcessBuilder program that runs a Bash script to find duplicate files.</p></article>
+  </div>
+ </section>
+
+ <section id="beyond">
+  <div class="section-head"><div><div class="kicker">08 / Beyond the workbench</div><h2>Movement, teamwork, and making.</h2></div><p class="section-intro">Some of my interests outside engineering also shape how I think about embodied systems and collaboration.</p></div>
+  <div class="about-grid">
+   <article class="card"><h3>Sport and movement</h3><p>I have played cricket and captained my university team, and I have trained in boxing and kickboxing and spent time learning dance. These activities have made me attentive to timing, balance, anticipation, and the constant adjustments people make in response to one another. They are not substitutes for HRI research, but they inform my curiosity about coordination between humans and machines.</p></article>
+   <article class="card"><h3>Designing for practical use</h3><p>My interests range from mechanical design and manufacturing to offline AI and privacy-conscious systems. I enjoy working across the boundary between an idea and a functioning prototype—then asking what would make it reliable, understandable, and useful to someone else.</p></article>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Additional research</h3><p>In 2011, I wrote a research paper exploring how wind turbines could generate both drinking water and electricity for drought-affected regions.</p></div>
+ </section>
+
+ <section id="contact">
+  <div class="callout"><div><div class="kicker">Have a project or research idea?</div><h2>Let's build something meaningful.</h2><p>I'm interested in conversations about robotics, human–robot interaction, assistive technology, perception, and edge AI. I'm applying to Ph.D. programs for Fall 2027.</p></div><a class="btn primary" href="mailto:gundapanenibhargavsai@gmail.com">Get in touch ↗</a></div>
+ </section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Bhargav Sai Gundapaneni</span><span>Built around robotics, curiosity, and human-centered engineering.</span><a href="#home">Back to top ↑</a></footer>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
